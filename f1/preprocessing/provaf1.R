@@ -128,10 +128,10 @@ stints <- bind_rows(stints_list)
 # 4. SAVE ORIGINAL DATA
 # --------------------------------------------------
 
-write_csv(laps, "f1/preprocessing/laps_2024_raw.csv")
-write_csv(pits, "f1/preprocessing/pit_2024.csv")
-write_csv(race_control, "f1/preprocessing/race_control_2024.csv")
-write_csv(stints, "f1/preprocessing/stints_2024.csv")
+write_csv(laps, "f1/preprocessing/partial_datasets/laps_2024_raw.csv")
+write_csv(pits, "f1/preprocessing/partial_datasets/pit_2024.csv")
+write_csv(race_control, "f1/preprocessing/partial_datasets/race_control_2024.csv")
+write_csv(stints, "f1/preprocessing/partial_datasets/stints_2024.csv")
 
 
 # --------------------------------------------------
