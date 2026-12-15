@@ -76,6 +76,7 @@ laps_list <- list()
 pit_list <- list()
 rc_list <- list()
 stints_list <- list()
+drivers_list <- list()
 
 for (i in seq_len(nrow(sessions))) {
 
@@ -106,6 +107,16 @@ for (i in seq_len(nrow(sessions))) {
   "stints",
   list(session_key = sk)
 )
+}
+
+for (i in seq_len(nrow(sessions))) {
+
+  sk <- sessions$session_key[i]
+
+  drivers_list[[i]] <- get_openf1(
+    "drivers",
+    list(session_key = sk)
+  )
 }
 
 laps <- bind_rows(laps_list)
@@ -261,7 +272,7 @@ tyre_laps <- stints %>%
     stint_number
   )
 
-# RED FLAG / RESTART LAPS
+# RED FLAG / RESTART LAPS exceptions (manually identified)
 red_flag_laps <- tribble(
   ~session_key, ~lap_number,
   9496, 2,  # Japan: red flag interruption
@@ -318,7 +329,12 @@ laps_clean <- laps %>%
   anti_join(
     red_flag_laps,
     by = c("session_key", "lap_number")
-  ) 
+  ) %>%
+  left_join(
+    sessions %>%
+      select(session_key, circuit_short_name),
+    by = "session_key"
+  )
 
 
 # Check missing values
@@ -360,6 +376,30 @@ laps_clean <- laps_clean %>%
   ) %>%
   mutate(
     date_start = as.Date(date_start)
+  )
+
+# --------------------------------------------------
+# ADD DRIVER AND CONSTRUCTOR INFORMATION
+# --------------------------------------------------
+
+drivers <- bind_rows(drivers_list) %>%
+  select(
+    session_key,
+    driver_number,
+    name_acronym,
+    team_name
+  ) %>%
+  distinct(session_key, driver_number, .keep_all = TRUE) %>%
+  rename(
+    driver = name_acronym,
+    constructor = team_name
+  )
+
+# Add information to the clean dataset
+laps_clean <- laps_clean %>%
+  left_join(
+    drivers,
+    by = c("session_key", "driver_number")
   )
 
 # --------------------------------------------------
