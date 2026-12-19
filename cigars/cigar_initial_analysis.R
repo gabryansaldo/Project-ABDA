@@ -25,12 +25,13 @@
 #      how different is this reaction between states?
 # RQ2: is the time trend of sales linear or does it have a more complex shape?
 #
-# Previous analyses: Baltagi & Levin (1992) and Baltagi, Griffin & Xiong
-# (2000), https://doi.org/10.1162/003465300558551. They use classical panel
-# models and compare one price effect for all states vs one effect per state.
-# We want to do it with Bayesian hierarchical models and also look at the
-# shape of the trend (RQ2), which as far as we know is not in those papers (we
-# can't check because the paper is for purchase only).
+# Previous analyses: Baltagi, Griffin & Xiong (2000),
+# https://doi.org/10.1162/003465300558551. They use sales of the year before as predictor,
+# one dummy per year for time, and classical estimators: pooled (same elasticity for all
+# states), separate regressions per state and shrinkage estimators. They
+# compare them by forecasting the last 10 years: the pooled ones forecast best.
+# Our analysis is different: Bayesian models, a hierarchical model instead of choosing 
+# between pooled and separate, and we study the shape of the time trend (RQ2), which they don't.
 
 
 library(tidyverse)
